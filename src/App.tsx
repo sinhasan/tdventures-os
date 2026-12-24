@@ -84,7 +84,7 @@ import {
   FinancialForecastingTab
 } from './components/FounderTabs';
 import DirectorsDataroom from './components/DirectorsDataroom';
-import { signInCentrally, signOutCentrally, usesCentralLogin } from './lib/centralLogin';
+import { MAIN_SITE, signInCentrally, signOutCentrally, usesCentralLogin } from './lib/centralLogin';
 
 import {
   DealFlowTab,
@@ -372,7 +372,7 @@ const TdvConversionTerminalStrip = ({ label = 'SECURE ACCESS' }: { label?: strin
       </div>
     </div>
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.16em]">
-      <a href="https://staging.tdventure.vc/app" className="!text-slate-500 transition hover:!text-white">Discover</a>
+      <a href={`${MAIN_SITE}/app`} className="!text-slate-500 transition hover:!text-white">Discover</a>
       <span className="text-white/20">→</span><span className="font-black text-[#D4FF00]">Conversion</span><span className="text-white/20">→</span>
       <a href="https://crm.tdventure.vc/login" className="!text-slate-500 transition hover:!text-white">Deal Desk</a>
       <span className="ml-auto hidden text-slate-600 sm:inline">Discover · Convert · Execute</span>
@@ -575,7 +575,7 @@ const ConversionPassPaywall = ({
             <button type="button" onClick={onActivate} disabled={checkoutStarting} className="mt-6 w-full rounded-lg bg-[#D4FF00] px-5 py-3.5 text-sm font-black uppercase tracking-[0.1em] text-black transition hover:bg-[#E7FF66] disabled:cursor-wait disabled:opacity-60">{checkoutStarting ? 'Opening secure checkout…' : (accountType === 'investor' ? 'Activate Investor Conversion Pass' : 'Activate Conversion')}</button>
           )}
           {mode === 'analysis' && onContinue && <button type="button" onClick={onContinue} className="mt-3 w-full rounded-lg border border-white/10 bg-white/[0.02] px-5 py-3 text-sm font-bold text-slate-300 transition hover:border-white/20 hover:text-white">Continue without another AI analysis</button>}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3 border-t border-white/10 pt-4 font-mono text-[9px] uppercase tracking-[0.15em]"><a href="https://staging.tdventure.vc/app" className="!text-slate-500 hover:!text-white">Private Marketplace</a><span className="text-white/20">·</span><span className="text-[#D4FF00]">Conversion</span><span className="text-white/20">·</span><a href="https://crm.tdventure.vc/login" className="!text-slate-500 hover:!text-white">Deal Desk</a></div>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3 border-t border-white/10 pt-4 font-mono text-[9px] uppercase tracking-[0.15em]"><a href={`${MAIN_SITE}/app`} className="!text-slate-500 hover:!text-white">Private Marketplace</a><span className="text-white/20">·</span><span className="text-[#D4FF00]">Conversion</span><span className="text-white/20">·</span><a href="https://crm.tdventure.vc/login" className="!text-slate-500 hover:!text-white">Deal Desk</a></div>
         </div>
       </div>
     </div>
@@ -2304,7 +2304,7 @@ export default function App() {
                 {/* Cross-workspace product journey */}
                 <div className="flex items-center gap-3">
                   <nav aria-label="TD Venture workspace navigation" className="hidden xl:flex items-center gap-5 text-sm">
-  <a href="https://staging.tdventure.vc/" className="text-slate-300 transition hover:text-white">Home</a>
+  <a href={`${MAIN_SITE}/`} className="text-slate-300 transition hover:text-white">Home</a>
   <details className="relative">
     <summary className="cursor-pointer list-none text-slate-300 transition hover:text-white">
       My platform <span aria-hidden="true">▾</span>
@@ -2315,7 +2315,7 @@ export default function App() {
       <a className="block rounded px-3 py-2 text-slate-300 hover:bg-white/5 hover:text-white" href="https://crm.tdventure.vc/">Deal Desk</a>
     </div>
   </details>
-  <a href="https://staging.tdventure.vc/#pricing" className="text-slate-300 transition hover:text-white">Pricing</a>
+  <a href={`${MAIN_SITE}/#pricing`} className="text-slate-300 transition hover:text-white">Pricing</a>
 </nav>
 
                   <div

@@ -1,11 +1,16 @@
-// Builds that use the staging API sign in only at staging.tdventure.vc.
+// Staging and the live site sign in only at their own main site.
 import { TDVENTURE_API_BASE } from './conversionApi';
 
 const KEY = 'tdventure_token';
-const LOGIN = 'https://staging.tdventure.vc/login';
-export const usesCentralLogin = TDVENTURE_API_BASE === 'https://staging.tdventure.vc/api';
+const staging = TDVENTURE_API_BASE === 'https://staging.tdventure.vc/api';
+const live = TDVENTURE_API_BASE === 'https://tdventure.vc/api' &&
+  window.location.hostname === 'conversion.tdventure.vc';
+export const MAIN_SITE = staging ? 'https://staging.tdventure.vc' : 'https://tdventure.vc';
+const LOGIN = `${MAIN_SITE}/login`;
+const SIGNED_OUT = staging ? 'tdv_staging_out=1' : 'tdv_prod_out=1';
+export const usesCentralLogin = staging || live;
 let leaving = false;
-const signedOut = () => document.cookie.split("; ").includes("tdv_staging_out=1");
+const signedOut = () => document.cookie.split("; ").includes(SIGNED_OUT);
 
 function tokenExpired(): boolean {
   try {
