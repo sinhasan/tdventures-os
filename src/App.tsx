@@ -77,6 +77,7 @@ import {
   DocumentsHubTab, 
   FinancialForecastingTab 
 } from './components/FounderTabs';
+import DirectorsDataroom from './components/DirectorsDataroom';
 
 import { 
   DealFlowTab, 
@@ -1818,6 +1819,7 @@ export default function App() {
       { id: 'dashboard', name: '03 · Conversion Terminal', icon: LayoutDashboard, desc: 'Present scores, signals and next action' },
       { id: 'improvement_plan', name: '04 · Improvement Plan', icon: Target, desc: 'Prioritised actions and evidence to strengthen' },
       { id: 'claim_review', name: '05 · Verify', icon: ShieldCheck, desc: 'Optional Gap Analysis and verification' },
+      { id: 'directors_dataroom', name: 'Directors & Dataroom', icon: Users, desc: 'Director cards and dataroom link' },
       { id: 'deal_desk_handoff', name: '06 · Deal Desk', icon: ArrowUpRight, desc: 'Send the signal to Execution' },
     ],
     investor: [
@@ -3109,6 +3111,7 @@ export default function App() {
                 triggerToast={triggerToast}
               />
             )}
+            {activeTab === 'directors_dataroom' && role === 'founder' && <DirectorsDataroom />}
             {activeTab === 'claim_review' && (
               <AcceptClaimsPanel
                 analysis={conversionV2Analysis}
