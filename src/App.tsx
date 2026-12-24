@@ -84,6 +84,7 @@ import {
   FinancialForecastingTab
 } from './components/FounderTabs';
 import DirectorsDataroom from './components/DirectorsDataroom';
+import { signInCentrally, signOutCentrally, usesCentralLogin } from './lib/centralLogin';
 
 import {
   DealFlowTab,
@@ -1973,6 +1974,8 @@ export default function App() {
   }
 
   if (!tdventureUser) {
+    if (signInCentrally(tdventureSessionError)) return null;
+
     return (
       <ConversionEntryGate
         initialMessage={tdventureSessionError}
@@ -2251,6 +2254,7 @@ export default function App() {
               type="button"
               onClick={() => {
                 void import('./lib/conversionApi').then(({ clearStoredTdventureToken }) => {
+                  if (usesCentralLogin) return signOutCentrally();
                   clearStoredTdventureToken();
                   window.location.assign('/login');
                 });
