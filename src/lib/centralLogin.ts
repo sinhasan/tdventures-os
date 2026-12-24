@@ -5,6 +5,7 @@ const KEY = 'tdventure_token';
 const LOGIN = 'https://staging.tdventure.vc/login';
 export const usesCentralLogin = TDVENTURE_API_BASE === 'https://staging.tdventure.vc/api';
 let leaving = false;
+const signedOut = () => document.cookie.split("; ").includes("tdv_staging_out=1");
 
 function tokenExpired(): boolean {
   try {
@@ -39,7 +40,7 @@ export function watchExpiry() {
   const check = () => {
     // A new launch link replaces the old login, so leave it to be exchanged.
     if (new URLSearchParams(window.location.search).has('launch')) return;
-    if (tokenExpired()) go('next=conversion');
+    if (tokenExpired() || (signedOut() && window.localStorage.getItem(KEY))) go('next=conversion');
   };
   check();
   window.setInterval(check, 30_000);
