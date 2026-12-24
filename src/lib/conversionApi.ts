@@ -810,6 +810,71 @@ export async function getConversionWorkspaceAccess():
   );
 }
 
+export type Director = {
+  index: number;
+  name: string;
+  role: string;
+  stake: number | null;
+  photoUrl: string | null;
+};
+
+const FOUNDERS_PATH = '/profile-plane/founders';
+
+export async function getDirectors(): Promise<Director[]> {
+  const response = await tdventureRequest<{ slots: Director[] }>(
+    `${FOUNDERS_PATH}/photos`
+  );
+  return response.slots || [];
+}
+
+export async function saveDirector(
+  index: number,
+  details: { name: string; role: string; stake: number }
+): Promise<void> {
+  await tdventureRequest(`${FOUNDERS_PATH}/${index}/details`, {
+    method: 'PUT',
+    body: JSON.stringify(details)
+  });
+}
+
+export async function saveDirectorPhoto(
+  index: number,
+  dataBase64: string
+): Promise<string> {
+  const response = await tdventureRequest<{ photoUrl: string }>(
+    `${FOUNDERS_PATH}/${index}/photo`,
+    {
+      method: 'PUT',
+      body: JSON.stringify({
+        content_type: 'image/jpeg',
+        data_base64: dataBase64
+      })
+    }
+  );
+  return response.photoUrl;
+}
+
+export async function removeDirectorPhoto(index: number): Promise<void> {
+  await tdventureRequest(`${FOUNDERS_PATH}/${index}/photo`, {
+    method: 'DELETE'
+  });
+}
+
+export async function getDataroomLink(): Promise<string> {
+  const response = await tdventureRequest<{ dataroom_url: string }>(
+    '/profile-plane/dataroom'
+  );
+  return response.dataroom_url || '';
+}
+
+export async function saveDataroomLink(url: string): Promise<string> {
+  const response = await tdventureRequest<{ dataroom_url: string }>(
+    '/profile-plane/dataroom',
+    { method: 'PUT', body: JSON.stringify({ dataroom_url: url }) }
+  );
+  return response.dataroom_url || '';
+}
+
 type ProfilePlaneCurrentResponse = {
   ok: boolean;
   resolution: ProfilePlaneResolution;
